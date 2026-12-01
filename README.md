@@ -92,7 +92,15 @@ There is no prebuilt download yet: you build the app yourself.
    scripts/build-app.sh          # creates build/LidGlow.app (logoctl included)
    ```
 
-2. Move the app to Applications and open it:
+2. Check that your Mac is supported. This only reads, it does not touch the light:
+
+   ```bash
+   .build/release/logoctl doctor
+   ```
+
+   Look for `✅ Found the logo light`. If you see `❌` instead, stop here and post the output in an issue.
+
+3. Move the app to Applications and open it:
 
    ```bash
    mv build/LidGlow.app /Applications/
@@ -101,7 +109,7 @@ There is no prebuilt download yet: you build the app yourself.
 
    Do this before you connect Claude Code / Codex or turn on Open at login. Both remember where the app is, and stop working if you move it later.
 
-3. Look at the menu bar. LidGlow has no Dock icon and opens no window. Click its laptop icon at the top right of the screen to open the panel; **Settings…** is at the bottom of the panel.
+4. Look at the menu bar. LidGlow has no Dock icon and opens no window. Click its laptop icon at the top right of the screen to open the panel; **Settings…** is at the bottom of the panel.
 
 If an "Apple Development" certificate is in your keychain, the build script signs with it automatically. Otherwise it uses ad-hoc signing, and **you need to re-grant Screen & System Audio Recording after every rebuild** (used by music mode).
 
