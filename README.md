@@ -10,6 +10,8 @@ LidGlow is a small menu bar app that controls the glowing Apple logo on the back
 
 > ⚠️ **Disclaimer: unofficial tool, not affiliated with Apple.** LidGlow uses undocumented macOS interfaces to drive the logo light and modifies the logo brightness settings stored by CoreBrightness (backed up first and restorable at any time). It may stop working or misbehave after a macOS update. No root, no SIP changes, no system files touched. **Use at your own risk.**
 
+**Runs on** the MacBook Pro with PROLED XDR display only. **Source only for now**: build it with Xcode, see [Build and run](#build-and-run).
+
 ## The light language
 
 The logo only says three kinds of things, and shows the most important one at a time.
@@ -48,7 +50,7 @@ https://github.com/user-attachments/assets/225b2df9-7daa-4924-ab84-d993311954f7
 
 Full demo:
 
-https://github.com/user-attachments/assets/c0188b34-beb2-48f2-9da7-8dac45962ce8
+https://github.com/user-attachments/assets/310a9a59-046c-4d91-a0e7-64c8ebff2a35
 
 <sub>Previews are visualizations: brightness is computed from LidGlow's own light curves, and the music clip from running its soundtrack through LidGlow's music algorithm. The lid and light are drawn, not filmed.</sub>
 
@@ -73,16 +75,46 @@ Other models with a glowing logo might work in theory, but have not been tested.
 
 ## Build and run
 
-Requires Xcode (or the Command Line Tools) and Swift 5.10 or later.
+There is no prebuilt download yet: you build the app yourself.
 
-```bash
-scripts/build-app.sh          # builds build/LidGlow.app (logoctl included)
-open build/LidGlow.app
-```
+**You need**
+
+- A MacBook Pro with PROLED XDR display, the model with the glowing logo. Other Macs have no logo light, so LidGlow has nothing to control there.
+- Xcode or the Command Line Tools (`xcode-select --install`), with Swift 5.10 or later.
+
+**Steps**
+
+1. Get the code and build the app:
+
+   ```bash
+   git clone https://github.com/sayuriovo/LidGlow.git
+   cd LidGlow
+   scripts/build-app.sh          # creates build/LidGlow.app (logoctl included)
+   ```
+
+2. Move the app to Applications and open it:
+
+   ```bash
+   mv build/LidGlow.app /Applications/
+   open /Applications/LidGlow.app
+   ```
+
+   Do this before you connect Claude Code / Codex or turn on Open at login. Both remember where the app is, and stop working if you move it later.
+
+3. Look at the menu bar. LidGlow has no Dock icon and opens no window. Click its laptop icon at the top right of the screen to open the panel; **Settings…** is at the bottom of the panel.
 
 If an "Apple Development" certificate is in your keychain, the build script signs with it automatically. Otherwise it uses ad-hoc signing, and **you need to re-grant Screen & System Audio Recording after every rebuild** (used by music mode).
 
-Command-line tool only:
+**Updating**: quit LidGlow, run `git pull` and `scripts/build-app.sh` again, then replace the copy in Applications with the new `build/LidGlow.app`.
+
+**Command line**: `logoctl` is inside the app. Run it by its full path, or add an alias:
+
+```bash
+/Applications/LidGlow.app/Contents/MacOS/logoctl doctor
+echo 'alias logoctl="/Applications/LidGlow.app/Contents/MacOS/logoctl"' >> ~/.zshrc
+```
+
+Command-line tool only, without the app:
 
 ```bash
 swift build -c release        # .build/release/logoctl
