@@ -10,6 +10,8 @@ LidGlow 是一款菜单栏小工具，用来控制配备 PROLED XDR 显示屏的
 
 > ⚠️ **免责声明：非官方工具，与 Apple 无关。** 本项目使用 macOS 未公开的接口控制 logo 灯，并会修改系统 CoreBrightness 保存的 logo 亮度设置（修改前自动备份，可随时恢复）。系统更新后可能失效或行为异常。不需要 root，不关闭 SIP，不修改系统文件。**使用风险自负。**
 
+**只能在**配备 PROLED XDR 显示屏的 MacBook Pro 上运行。**目前只提供源码**，需要用 Xcode 编译，见[编译和运行](#编译和运行)。
+
 ## 灯语
 
 logo 只说三类话，同一时间只显示最重要的一件事。
@@ -73,16 +75,46 @@ https://github.com/user-attachments/assets/c0188b34-beb2-48f2-9da7-8dac45962ce8
 
 ## 编译和运行
 
-需要 Xcode（或 Command Line Tools），Swift 5.10 以上。
+目前没有现成的安装包，需要自己编译。
 
-```bash
-scripts/build-app.sh          # 生成 build/LidGlow.app（内含 logoctl）
-open build/LidGlow.app
-```
+**需要**
+
+- 配备 PROLED XDR 显示屏的 MacBook Pro，也就是背面标志会发光的那款。其他 Mac 没有这盏灯，LidGlow 没有东西可控制。
+- Xcode 或 Command Line Tools（`xcode-select --install`），Swift 5.10 以上。
+
+**步骤**
+
+1. 下载代码并编译：
+
+   ```bash
+   git clone https://github.com/sayuriovo/LidGlow.git
+   cd LidGlow
+   scripts/build-app.sh          # 生成 build/LidGlow.app（内含 logoctl）
+   ```
+
+2. 把 App 移到「应用程序」文件夹再打开：
+
+   ```bash
+   mv build/LidGlow.app /Applications/
+   open /Applications/LidGlow.app
+   ```
+
+   请在连接 Claude Code / Codex、打开「开机自启」之前完成这一步。这两项会记住 App 所在的位置，之后再移动 App 就会失效。
+
+3. 看屏幕右上角的菜单栏。LidGlow 没有 Dock 图标，打开后也不会弹出窗口。点菜单栏里的笔记本电脑图标打开面板，**设置…** 在面板最下面。
 
 如果钥匙串里有 "Apple Development" 证书，打包脚本会自动用它签名；否则使用 ad-hoc 签名，**每次重新打包后需要重新授权「屏幕与系统录音」**（音乐律动用）。
 
-只编译命令行工具：
+**更新**：退出 LidGlow，运行 `git pull` 和 `scripts/build-app.sh`，再用新的 `build/LidGlow.app` 替换「应用程序」里的那个。
+
+**命令行**：`logoctl` 在 App 里面，可以用完整路径运行，或者加一个别名：
+
+```bash
+/Applications/LidGlow.app/Contents/MacOS/logoctl doctor
+echo 'alias logoctl="/Applications/LidGlow.app/Contents/MacOS/logoctl"' >> ~/.zshrc
+```
+
+只编译命令行工具、不要 App：
 
 ```bash
 swift build -c release        # .build/release/logoctl
