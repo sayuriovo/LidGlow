@@ -1,0 +1,92 @@
+# LidGlow
+
+[English](README.md) · 简体中文
+
+LidGlow 是一款菜单栏小工具，用来控制配备 PROLED XDR 显示屏的 MacBook Pro 背面那个会发光的 Apple 标志（下文简称 logo）。
+
+> ⚠️ **免责声明：非官方工具，与 Apple 无关。** 本项目使用 macOS 未公开的接口控制 logo 灯，并会修改系统 CoreBrightness 保存的 logo 亮度设置（修改前自动备份，可随时恢复）。系统更新后可能失效或行为异常。不需要 root，不关闭 SIP，不修改系统文件。**使用风险自负。**
+
+## 灯语
+
+logo 只说三类话，同一时间只显示最重要的一件事。
+
+| 类型 | 含义 | 灯效 |
+|---|---|---|
+| 提醒 | 需要你：AI 等你批准或回复 | 两下短促的柔和脉冲，默认每 2.5 秒 |
+| 提醒 | 完成了：AI 做完、导出完成、脚本提醒 | 一次缓慢明亮的亮起，默认每 6 秒 |
+| 状态 | 会议中（摄像头或麦克风在用） | 常亮，每 6 秒轻轻"眨"一下 |
+| 状态 | AI 工作中 | 不会全暗的轻呼吸 |
+| 状态 | 音乐律动 | 跟着电脑播放声音的低音起伏 |
+| 状态 | 呼吸 | 从全暗到最亮 |
+| 底色 | 跟随系统 / 由程序控制 | 系统自动调节 / 固定亮度或关灯 |
+
+提醒明亮、有节奏，会重复到你碰一下电脑；状态柔和、持续，事情结束就停，同时发生时按会议中 › AI 工作中 › 音乐律动 › 呼吸的顺序只显示一个。碰一下键盘或触摸板就算"看到了"：提醒停止，logo 先熄灭几秒作为回应，再回到平时的状态。
+
+## 功能
+
+- **菜单栏面板**：底色、亮度、关灯、呼吸、音乐律动的快速切换；顶部图标显示灯现在为什么在动。
+- **设置窗口**：通用 / 灯效 / 提醒 / 自动化 / AI 助手 / 关于。
+- **AI 助手状态灯**：一键连接 Claude Code（`~/.claude/settings.json`）和 Codex（`~/.codex/hooks.json`）。修改前自动备份，断开时只移除 LidGlow 添加的部分。
+- **导出 / 渲染完成提醒**：监视你选的输出文件夹，适用于 Final Cut Pro、Premiere Pro、DaVinci Resolve、After Effects、剪映、HandBrake、Blender、Logic Pro 等。
+- **自动化**：会议指示灯、夜间时段自动关灯、合盖使用（需接电源、外接显示器和外接键盘或鼠标）。
+- **脚本触发**：`logoctl trigger alert`、`logoctl trigger pulse 3`。
+- **命令行工具 `logoctl`**：`get / set / off / on / breathe / pulse / trigger / doctor`。
+- **中英双语**：按系统语言自动切换，也可以在设置 › 关于里手动选择。
+
+## 支持的设备
+
+| 机型 | macOS | 状态 |
+|---|---|---|
+| Mac17,13（MacBook Pro，M5 Pro，PROLED XDR） | 27.2.1 | ✅ 已测试 |
+
+其他带发光 logo 的机型理论上可能可以用，但没有测试过。欢迎运行 `logoctl doctor` 并在 issue 里贴出结果。
+
+## 编译和运行
+
+需要 Xcode（或 Command Line Tools），Swift 5.10 以上。
+
+```bash
+scripts/build-app.sh          # 生成 build/LidGlow.app（内含 logoctl）
+open build/LidGlow.app
+```
+
+如果钥匙串里有 "Apple Development" 证书，打包脚本会自动用它签名；否则使用 ad-hoc 签名，**每次重新打包后需要重新授权「屏幕与系统录音」**（音乐律动用）。
+
+只编译命令行工具：
+
+```bash
+swift build -c release        # .build/release/logoctl
+.build/release/logoctl doctor
+```
+
+## 恢复和卸载
+
+想让 logo 回到系统默认行为：在设置里把底色改回「跟随系统」，或者运行 `scripts/restore.sh`，然后随便调一下屏幕亮度，系统就会按原来的规则重新计算。
+
+卸载：打开设置 › 通用 › 卸载 LidGlow…。它会先把系统设置恢复原样、移除 AI 助手的 hooks 和开机自启，再把 App 移到废纸篓。
+
+> ⚠️ **注意**：「由程序控制」模式改的是系统的亮度对照表，重启后依然有效。如果你直接把 App 拖进废纸篓，请先运行一次 `scripts/restore.sh`，否则 logo 会一直停在之前设置的亮度。
+
+## 原理
+
+logo 灯在系统里是一个叫 `bklb-backlight` 的 PWM 设备。
+
+- **动画**（呼吸、提醒、音乐律动）：直接向设备写入 `set-duty-cycle`、`set-enabled`（必须是布尔值）和 `set-hz`。在很暗的范围里会降低 PWM 频率，让亮度变化更细腻，避免一顿一顿。
+- **系统维持**（由程序控制模式）：通过 CoreBrightness 的 `BrightnessSystemClient` 把「屏幕亮度 → logo 亮度」的对照表改成平坦的，并放宽环境光限制，系统就会自己把 logo 维持在设定的亮度，不和系统抢，也不闪。修改前会备份原表，恢复时逐项核对。
+
+本项目只研究了 Apple 自己的系统行为，没有参考任何第三方代码。
+
+## 已知限制
+
+- 目前只在一台机器（Mac17,13，macOS 27.2.1）上测试过。
+- 用到的是 Apple 没有公开的接口，系统更新后可能失效。启动时会先检查，接口变了会停用对应功能，而不是乱写。
+- 「由程序控制」模式下，第一次调屏幕亮度时 logo 可能会短暂暗一下。
+- 灯效运行期间（例如 AI 工作中），「跟随系统」会暂时停住，灯效结束后自动恢复。
+
+## 排查问题
+
+打开设置 › 关于 › 记录调试日志，日志会写到 `~/Library/Logs/LidGlow.log`。提 issue 时请附上这个日志和 `logoctl doctor` 的输出。
+
+## 许可证
+
+[GPL-3.0](LICENSE)

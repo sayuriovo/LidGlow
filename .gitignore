@@ -1,0 +1,13 @@
+# 构建产物
+.build/
+/build/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+DerivedData/
+
+# 实验产物：日志里有本机路径和用户名，不进仓库
+experiments/build/
+experiments/logs/
+experiments/backup.json
+
+.DS_Store
