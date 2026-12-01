@@ -4,6 +4,10 @@
 
 LidGlow 是一款菜单栏小工具，用来控制配备 PROLED XDR 显示屏的 MacBook Pro 背面那个会发光的 Apple 标志（下文简称 logo）。
 
+<p align="center">
+  <img src="docs/media/hero.gif" width="880" alt="示意图：MacBook Pro 盖子背面的灯从全暗慢慢呼吸到明亮。">
+</p>
+
 > ⚠️ **免责声明：非官方工具，与 Apple 无关。** 本项目使用 macOS 未公开的接口控制 logo 灯，并会修改系统 CoreBrightness 保存的 logo 亮度设置（修改前自动备份，可随时恢复）。系统更新后可能失效或行为异常。不需要 root，不关闭 SIP，不修改系统文件。**使用风险自负。**
 
 ## 灯语
@@ -21,6 +25,32 @@ logo 只说三类话，同一时间只显示最重要的一件事。
 | 底色 | 跟随系统 / 由程序控制 | 系统自动调节 / 固定亮度或关灯 |
 
 提醒明亮、有节奏，会重复到你碰一下电脑；状态柔和、持续，事情结束就停，同时发生时按会议中 › AI 工作中 › 音乐律动 › 呼吸的顺序只显示一个。碰一下键盘或触摸板就算"看到了"：提醒停止，logo 先熄灭几秒作为回应，再回到平时的状态。
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/media/needs-you.gif" width="400" alt="亮度曲线：每 2.5 秒两下短脉冲。"><br><sub>需要你</sub></td>
+    <td align="center"><img src="docs/media/finished.gif" width="400" alt="亮度曲线：一次缓慢明亮的亮起。"><br><sub>完成了</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/media/meeting.gif" width="400" alt="常亮，每 6 秒短暂变暗一次。"><br><sub>会议中</sub></td>
+    <td align="center"><img src="docs/media/agent.gif" width="400" alt="不会全暗的慢呼吸。"><br><sub>AI 工作中</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/media/ack.gif" width="600" alt="碰一下触控板后脉冲停止，灯熄灭 5 秒，再回到平时的亮度。">
+  <br><sub>碰一下触控板：提醒停止，logo 先熄灭一会儿</sub>
+</p>
+
+音乐律动（请打开声音）：
+
+https://github.com/user-attachments/assets/225b2df9-7daa-4924-ab84-d993311954f7
+
+完整演示：
+
+https://github.com/user-attachments/assets/c0188b34-beb2-48f2-9da7-8dac45962ce8
+
+<sub>预览均为示意画面：亮度按 LidGlow 源码里的灯效曲线计算，音乐律动那段由配乐经 LidGlow 的音乐算法算出。盖子和灯是画出来的，不是实拍。</sub>
 
 ## 功能
 

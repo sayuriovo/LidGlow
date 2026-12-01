@@ -4,6 +4,10 @@ English · [简体中文](README.zh-CN.md)
 
 LidGlow is a small menu bar app that controls the glowing Apple logo on the back of the MacBook Pro with PROLED XDR display (called "the logo" below).
 
+<p align="center">
+  <img src="docs/media/hero.gif" width="880" alt="Illustration: a light on the back of a MacBook Pro lid slowly breathes from dark to bright.">
+</p>
+
 > ⚠️ **Disclaimer: unofficial tool, not affiliated with Apple.** LidGlow uses undocumented macOS interfaces to drive the logo light and modifies the logo brightness settings stored by CoreBrightness (backed up first and restorable at any time). It may stop working or misbehave after a macOS update. No root, no SIP changes, no system files touched. **Use at your own risk.**
 
 ## The light language
@@ -21,6 +25,32 @@ The logo only says three kinds of things, and shows the most important one at a 
 | Base | Follow system / app-controlled | macOS adjusts it automatically / fixed brightness or off |
 
 Reminders are bright and rhythmic, and repeat until you touch your Mac. States are soft and continuous and stop when the thing they show is over; when several happen at once, only one is shown, in this order: meeting › AI working › music › breathing. Touching the keyboard or trackpad counts as "seen": the reminder stops, the logo goes dark for a few seconds as an acknowledgement, then returns to normal.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/media/needs-you.gif" width="400" alt="Brightness curve with pairs of short pulses every 2.5 seconds."><br><sub>Needs you</sub></td>
+    <td align="center"><img src="docs/media/finished.gif" width="400" alt="Brightness curve with one slow, bright swell."><br><sub>Finished</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/media/meeting.gif" width="400" alt="Steady light that dims briefly once every 6 seconds."><br><sub>In a meeting</sub></td>
+    <td align="center"><img src="docs/media/agent.gif" width="400" alt="Slow breathing light that never goes fully dark."><br><sub>AI working</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/media/ack.gif" width="600" alt="Pulses stop after a touch on the trackpad; the light goes dark for 5 seconds, then returns.">
+  <br><sub>Touch the trackpad: the reminder stops and the logo goes dark for a moment</sub>
+</p>
+
+Music mode (sound on):
+
+https://github.com/user-attachments/assets/225b2df9-7daa-4924-ab84-d993311954f7
+
+Full demo:
+
+https://github.com/user-attachments/assets/c0188b34-beb2-48f2-9da7-8dac45962ce8
+
+<sub>Previews are visualizations: brightness is computed from LidGlow's own light curves, and the music clip from running its soundtrack through LidGlow's music algorithm. The lid and light are drawn, not filmed.</sub>
 
 ## Features
 
