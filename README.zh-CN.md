@@ -92,7 +92,15 @@ https://github.com/user-attachments/assets/c0188b34-beb2-48f2-9da7-8dac45962ce8
    scripts/build-app.sh          # 生成 build/LidGlow.app（内含 logoctl）
    ```
 
-2. 把 App 移到「应用程序」文件夹再打开：
+2. 检查这台 Mac 能不能用。这一步只读取信息，不会动灯：
+
+   ```bash
+   .build/release/logoctl doctor
+   ```
+
+   看到 `✅ 找到 logo 灯` 就可以继续。如果看到 `❌`，先停下，把输出贴到 issue 里。
+
+3. 把 App 移到「应用程序」文件夹再打开：
 
    ```bash
    mv build/LidGlow.app /Applications/
@@ -101,7 +109,7 @@ https://github.com/user-attachments/assets/c0188b34-beb2-48f2-9da7-8dac45962ce8
 
    请在连接 Claude Code / Codex、打开「开机自启」之前完成这一步。这两项会记住 App 所在的位置，之后再移动 App 就会失效。
 
-3. 看屏幕右上角的菜单栏。LidGlow 没有 Dock 图标，打开后也不会弹出窗口。点菜单栏里的笔记本电脑图标打开面板，**设置…** 在面板最下面。
+4. 看屏幕右上角的菜单栏。LidGlow 没有 Dock 图标，打开后也不会弹出窗口。点菜单栏里的笔记本电脑图标打开面板，**设置…** 在面板最下面。
 
 如果钥匙串里有 "Apple Development" 证书，打包脚本会自动用它签名；否则使用 ad-hoc 签名，**每次重新打包后需要重新授权「屏幕与系统录音」**（音乐律动用）。
 

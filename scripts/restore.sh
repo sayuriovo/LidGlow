@@ -15,6 +15,8 @@ elif [ -x .build/release/logoctl ]; then
     LOGOCTL=".build/release/logoctl"
 elif [ -x .build/debug/logoctl ]; then
     LOGOCTL=".build/debug/logoctl"
+elif [ -x /Applications/LidGlow.app/Contents/MacOS/logoctl ]; then
+    LOGOCTL="/Applications/LidGlow.app/Contents/MacOS/logoctl"
 fi
 
 BACKUP="$HOME/Library/Application Support/LidGlow/system-tables-backup.plist"
@@ -26,7 +28,7 @@ if [ -n "$LOGOCTL" ]; then
         echo "   ⚠️ logoctl on 失败。"
     fi
 else
-    echo "   没找到 logoctl，请先编译：swift build -c release"
+    echo "   没找到 logoctl（Could not find logoctl）。请先编译 / Build it first: swift build -c release"
 fi
 if [ -f "$BACKUP" ]; then
     echo "   ⚠️ 系统对照表的备份还在，说明还没恢复成功：$BACKUP"
